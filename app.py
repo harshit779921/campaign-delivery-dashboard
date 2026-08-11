@@ -273,20 +273,6 @@ if analyze:
             # Save cleaned campaign data permanently for this session
             st.session_state.campaign_df = df
 
-           # Get all unique Adset Names
-            adsets = sorted(
-                df["Adset Name"]
-                .dropna()
-                .unique()
-                .tolist()
-            )
-
-            selected_adset = st.selectbox(
-                "Select Adset / Line Item",
-                ["All Adsets"] + adsets,
-                key="adset_lineitem_selector"
-            )
-
         except requests.exceptions.RequestException as e:
 
             st.error(
